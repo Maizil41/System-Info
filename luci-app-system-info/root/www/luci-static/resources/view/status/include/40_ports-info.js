@@ -101,4 +101,11 @@ var pmap=port_map[dev.getName()];var pzones=(pmap&&pmap.zones&&pmap.zones.length
                 border-radius:6px;
                 color:white;
                 ${zone ? firewall.getZoneColorStyle(zone) : "background:#6b7280;"}
-              `},zone?zone.getName():"—")})),E("div",{style:"font-size:11px;opacity:.85;text-align:center;"},["▲ %1024.2mB".format(dev.getTXBytes()||0),E("br"),"▼ %1024.2mB".format(dev.getRXBytes()||0)])])}).filter(Boolean))}})
+              `},zone?zone.getName():"—")})),E("div",{style:`
+    font-size:11px;
+    opacity:.85;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    margin-top:6px;
+  `},[E("span",{},"▼ %1024.2mB".format(dev.getRXBytes()||0)),E("span",{},"▲ %1024.2mB".format(dev.getTXBytes()||0))])])}).filter(Boolean))}})
